@@ -46,5 +46,11 @@ Feature Test for All Publications  Page
 Feature Test for Publication Edit Page
 --------------------------------------
 
+- Ensure that fields display the appropriate content
+- Ensure that if a field is changed and then the save button is pressed that the changes are still there when the field values are updated
+
+Feature Test for Publication Related Edit Page
+----------------------------------------------
+
 - Ensure that adding or removing platforms, sponsors, authors or model documentation results and saving results in presistent changes and corresponding insert log messages for the through tables and related tables
 - Ensure that editing publication specific fields results and saving results auditlog UPDATE record being create and shown as well as the changes made have been saved. 
