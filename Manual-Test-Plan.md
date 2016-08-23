@@ -4,7 +4,7 @@ Test that the Assigned Curator Workflow is Working
 1. In your test data set be sure to have some untagged publications without a curator
    (in `./manage.py shell_plus` ensure run `Publication.objects.filter(assigned_curator__isnull=True, status='UNTAGGED').count()` is greater than zero.
 2. Assign untagged publications a curator with the Django management command (for example you could run `./manage.py assign_curators --N 100 --users bob frank --verbose` to assign at most 100 publications evenly between the users with usernames 'bob' and 'frank'.
-3. Test the Home, Login, Dashboard, Curate, Search, All Publication and Publication Edit pages to ensure the required functionality for each page works.
+3. Test the Home, Login, Dashboard, Curate, Search, All Publication, Curated Publication and Curated Publication Workflow pages to ensure the required functionality for each page works.
 
 Feature Test for Home Page
 --------------------------
@@ -43,14 +43,16 @@ Feature Test for All Publications  Page
 - Ensure that the create publication goes to the Publication Create page
 - Ensure that clicking on a title directs you to the Publication Edit page for that publication
 
-Feature Test for Publication Edit Page
+Feature Test for Curated Publication Page
 --------------------------------------
 
 - Ensure that fields display the appropriate content
 - Ensure that if a field is changed and then the save button is pressed that the changes are still there when the field values are updated
+- Ensure that attempting to go to a non-existent publication results in being redirected to the 404 page
 
-Feature Test for Publication Related Edit Page
+Feature Test for Curated Publication Workflow Page
 ----------------------------------------------
 
 - Ensure that adding or removing platforms, sponsors, authors or model documentation results and saving results in presistent changes and corresponding insert log messages for the through tables and related tables
-- Ensure that editing publication specific fields results and saving results auditlog UPDATE record being create and shown as well as the changes made have been saved. 
+- Ensure that editing publication specific fields results and saving results auditlog UPDATE record being create and shown as well as the changes made have been saved.
+- Ensure that attempting to go to a non-existent publication results in being redirected to the 404 page
