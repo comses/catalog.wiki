@@ -1,9 +1,17 @@
-## RHEL 6 deployment
+## Docker deployment
 
-* Install nginx14 and python27 from http://www.softwarecollections.org
-* Configure nginx, add catalog.conf virtual host, set users and permissions appropriately. Set SELinux permissive mode via `setenforce 0` or add specific permissions to `/comses/apps/catalog` (had trouble doing this, perhaps because it is a NFS mount and `setsebool -P httpd_use_nfs=1` didn't seem to work).
-* Configure supervisord appropriately, make sure we set logging directives so uwsgi errors get logged
+1. Copy appropriate development.yml or production.yml to docker-compose.yml. Edit postgres database password, generating one via
+```
+     import os
+     os.urandom(24).encode('hex') # or
 
+     import random,string
+     ''.join([random.SystemRandom().choice("{}{}".format(string.ascii_letters, string.digits)) for i in range(63)])
+```
+
+2. Copy settings/local.py.example to settings/local.py and set SECRET_KEY and db password
+
+3. 
 
 
 
