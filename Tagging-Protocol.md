@@ -21,23 +21,19 @@ If the answer is NO you change the status to “Invalid Publication” on the fo
 
 If the answer is YES fill in the following data:
 
-What is the name of the corresponding author? For example, if this is John Smith, you will fill in for 
+Find the corresponding author (they usually have a little envelope icon next to their name, or it will be listed explicitly). Enter their name in the `Contact author name` field, and their email in the `Contact email` field.
 
-> `Corresponding author: John Smith`
-
-What is the email address of the corresponding author? For example, if this is jsmith@princeton.edu, you will fill in for Contact email: email: jsmith@princeton.edu
-
-Is there information in the paper whether the code is available? If the code is available online provide the full URL to the code. For example, if the code is available at http://www.princton.edu/~jsmith/mymodel.html first check whether the link works. If the link does not work add a note to the reference that the link is broken.
+Is there information in the paper whether the code is available? If the code is available online provide the full URL to the code. For example, if the code is available at http://www.princton.edu/~jsmith/mymodel.html first check whether the link works. If the link does not work click the `Add Note` button at the top right of the screen and add a note that states that there was a URL listed but it did not resolve properly. Please include the broken URL as well in the note.
 
 > `Code archive url: <www.princton.edu/~jsmith/mymodel.html>`
 
-If you cannot find any information about where the code for the model is, leave the entry for the Code archive URL blank.
+If you cannot locate a URL for the model code, leave the entry for the Code archive URL blank.
 
 Sometimes a link is provided in the paper, referring to an online appendix, or a webpage of the author. Check whether these pages still exist. If it does not exist, we do not consider that the code is available. You can make a note about this by clicking on the blue button `Add Note:`
 
 If there information in the paper what kind of platform the model is developed in? This could be Netlogo, Repast, Java, Virtual Basic, etc. If you don't find any platform information, enter "Unknown".
 
-> `Platforms:  platformname1 platformname2`
+> `Platforms: NetLogo `
 
 or 
 
