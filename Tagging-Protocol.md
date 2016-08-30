@@ -36,34 +36,27 @@ Otherwise, enter the URL to the source code in the `Code archive url` field, e.g
 
 If you cannot locate a URL for the model code, leave the entry for `Code archive URL` blank.
 
-#### Modeling Platform
-The modeling platform is the programming language and framework used to implement the model. Common modeling platforms
-include NetLogo and RePast, a more comprehensive list is maintained at https://www.openabm.org/page/modeling-platforms
+#### Platform
+The modeling platform is the programming language and framework used to implement the model. Common modeling platforms include NetLogo and RePast, a more comprehensive list is maintained at https://www.openabm.org/page/modeling-platforms
 
-If there is no platform listed, a paper may list the `programming language` used to implement the model, this
-could be something like Java, Python, Visual Basic, C, C++, C#, etc.
+If there is no platform listed, a paper may list the *programming language* used to implement the model, this
+could be something like `Java, Python, Visual Basic, C, C++, C#`, etc.
 
 If you don't find any platform or programming language information, leave this field blank.
 
-NOTE: This is an autocomplete field, please look for and use existing values instead of creating new ones. You can also
-enter multiple values.
+NOTE: This is an autocomplete field, please look for and use existing values instead of creating new ones. You can also enter multiple values.
 
 #### Sponsor
-The sponsor is the funding agency or organization that provided funds to conduct the research. This information is
-typically listed in the acknowledgements. If there are multiple sponsors, create multiple tags. 
+The sponsor is the funding agency or organization that provided funds to conduct the research. This information is typically listed in the acknowledgements. If there are multiple sponsors, create multiple tags. 
 
-There is no need to list specific grant numbers. If a specific branch of the funding agency is listed, enter the broader
-funding agency, so if you see something like `National Institutes of Health Small Business Innovative Research (SBIR)`
-just enter `National Institutes of Health`.
+There is no need to list specific grant numbers. If a specific branch of the funding agency is listed, enter the broader funding agency, so if you see something like `National Institutes of Health Small Business Innovative Research (SBIR)` just enter `National Institutes of Health`.
 
-NOTE: This is an autocomplete field, please look for and use existing values instead of creating new ones. You can also
-enter multiple values.
+NOTE: This is an autocomplete field, please look for and use existing values instead of creating new ones. You can also enter multiple values.
 
 #### Model Documentation Protocol
-The ODD is a structured narrative to organize the model description. The model description follows a systematic sequence
-of items (typically using the heading names as listed in the Figure below). First it discusses the purpose of the model,
-then the state variables, then the process overview, etc.
+The ODD is a structured narrative to organize the model description. The model description follows a systematic sequence of items (typically using the heading names as listed in the Figure below). First it discusses the purpose of the model, then the state variables, then the process overview, etc.
 
+![ODD Protocol Headings](/comses/catalog/wiki/images/odd.png)
 
 Other documentation protocols include [flow charts](https://en.wikipedia.org/wiki/Flowchart),
 [UML](https://en.wikipedia.org/wiki/Unified_Modeling_Language), or
