@@ -4,13 +4,13 @@ Log in to https://catalog.comses.net/publication/workflow/
 
 You will see something like:
 
-(attach screenshot later)
+![Dashboard](/comses/catalog/wiki/images/dashboard.png)
 
-It shows that 29 untagged publications are assigned to me for tagging.
+Click on the `Curate` link on the top navbar. and you'll see all the publications assigned for you to tag:
 
-Select a paper from the list and you get something like:
+![Assigned publications](/comses/catalog/wiki/images/assigned-publications.png)
 
-(attach screenshot)
+Click on any of these publications to start processing it.
 
 ### Find the fulltext for the publication
 
