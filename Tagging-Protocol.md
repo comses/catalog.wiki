@@ -12,9 +12,9 @@ Click on the `Curate` link on the top navbar. and you'll see all the publication
 
 Click on any of these publications to start processing it.
 
-### Find the fulltext for the publication
+### Find the full text of the publication
 
-A good starting point is to click the `Find on Google Scholar` link and then search for the full text. If that does not work you may be able to access the paper by searching the ASU Libraries link also. If you're unable to access the text of the paper, add a note and Flag the paper.
+First try clicking on the `ASU Libraries` `Title and Author` link to search for the publication - oftentimes ASU Libraries will have a subscription to the journal that allows you to download a PDF or view the publication online. You may need to refine the search parameters or pick the correct paper out of several search results. If this doesn't work you can also try to find it via Google Scholar, or try to access the journal itself via the ASU Library / Google Scholar. If the ASU Library does not provide access to the publication you can also request a copy via https://illiad.lib.asu.edu/illiad/ - If you're completely unable to access the text of the paper, add a note and `Flag` the paper.
 
 ### Skim the paper
 Does the paper base its findings on a computational model? Does it describe a computational model? False positives include review papers and "meta" papers that discuss methodologies for model development. 
@@ -23,14 +23,14 @@ If the answer is NO, change the status to “INVALID” on the following page.
 
 If the answer is YES try to locate the following data:
 
-#### Corresponding author
+#### Corresponding author name and email
 
 Find the corresponding author (they will sometimes have a small envelope icon next to their name, or they will be listed explicitly as the corresponding author). Enter their name in the `Contact author name` field, and their email in the `Contact email` field.
 
-#### Model source code
+#### Model source code URL
 Does the paper make reference to the model source code being available? Sometimes a link is provided in the paper, referring to an online appendix, or a webpage of the author. Check if these pages still exist. 
-If the paper says that the code is available at http://www.princton.edu/~jsmith/mymodel.html try to visit that URL in your browser. 
-If the link gives a 404 error or does not contain the actual source code for the model, click the `Add Note` button at the top right of the screen and add a note that states that there was a URL listed but it did not resolve properly. Please include the broken URL as well in the note.
+
+If the paper says that the code is available at http://www.princton.edu/~jsmith/mymodel.html check that URL in your browser. If the URL gives a 404 error or does not contain the actual source code for the model, click the `Add Note` button at the top right of the screen and note that there was a URL listed but it did not resolve properly. Please include the broken URL as well in the note.
 
 Otherwise, enter the URL to the source code in the `Code archive url` field, e.g., `https://www.princton.edu/~jsmith/mymodel.html`
 
@@ -54,14 +54,19 @@ There is no need to list specific grant numbers. If a specific branch of the fun
 NOTE: This is an autocomplete field, please look for and use existing values instead of creating new ones. You can also enter multiple values.
 
 #### Model Documentation Protocol
+How is the actual model itself documented? There are several options here.
+
 The ODD is a structured narrative to organize the model description. The model description follows a systematic sequence of items (typically using the heading names as listed in the Figure below). First it discusses the purpose of the model, then the state variables, then the process overview, etc.
 
 ![ODD Protocol Headings](/comses/catalog/wiki/images/odd.png)
+
+When a model is described using `ODD` it will usually make reference to `ODD` explicitly. Most papers will fall into the `Other Narrative` category, where they describe the model, just not in the same structured narrative format as `ODD`. 
 
 Other documentation protocols include [flow charts](https://en.wikipedia.org/wiki/Flowchart),
 [UML](https://en.wikipedia.org/wiki/Unified_Modeling_Language), or
 [pseudocode](https://en.wikipedia.org/wiki/Pseudocode)
 
+AORML is special case of UML, called `Agent Oriented UML` and is rarely seen.
 
 #### Finalize the status
 
