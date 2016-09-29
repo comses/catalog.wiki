@@ -10,7 +10,7 @@
     ```
 2. Copy settings/local.py.example to settings/local.py and set SECRET_KEY and db password
 3. Run `docker-compose build`
-4. Make configuration is sane, run `docker-compose up -d nginx`
+4. Check sanity of configuration, then run `docker-compose up -d nginx`
 5. Upgrading postgres is tricky, simplest at the moment is to dump database and reload from dump in upgraded version (currently pinned to 9.6) - https://github.com/docker-library/postgres/issues/37
 
 
