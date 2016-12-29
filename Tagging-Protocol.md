@@ -69,10 +69,9 @@ Other documentation protocols include [flow charts](https://en.wikipedia.org/wik
 
 AORML is special case of UML, called `Agent Oriented UML` and is rarely seen.
 
+If you have provided a URL for the software code, you also include Source Code in the list of Model Documentation.
 #### Finalize the status
 
-When you have finished all the entries and you have a url for the model code, you can change the status to `COMPLETE: Reviewed and verified by CoMSES`
+When you have finished all the entries and you have a url for the model code, you can change the status to `Reviewed: Publication meta data reviewed and verified by CoMSES`
 
-If you have any questions about the publication or are unsure about it, change the status to `Flagged for Additional CoMSES Review` and use `Add Notes` to record your questions.
-
-If the model code is not available, change the status to `NEEDS_AUTHOR_REVIEW: Curator has reviewed publication, requires author intervention`
+If you have any questions about the publication or are unsure about it, change the status of the Flag (right bottom of the screen) and use `Add Notes` to record your questions.
