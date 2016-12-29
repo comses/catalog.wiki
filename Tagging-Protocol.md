@@ -17,7 +17,7 @@ Click on any of these publications to start processing it.
 First try clicking on the `ASU Libraries` `Title and Author` link to search for the publication - oftentimes ASU Libraries will have a subscription to the journal that allows you to download a PDF or view the publication online. You may need to refine the search parameters or pick the correct paper out of several search results. If this doesn't work you can also try to find it via Google Scholar, or try to access the journal itself via the ASU Library / Google Scholar. If the ASU Library does not provide access to the publication you can also request a copy via https://illiad.lib.asu.edu/illiad/ - If you're completely unable to access the text of the paper, add a note and `Flag` the paper.
 
 ### Skim the paper
-Does the paper base its findings on a computational model? Does it describe a computational model? False positives include review papers and "meta" papers that discuss methodologies for model development. 
+Does the paper base its findings on a computational model? Does it describe a computational model? False positives include review papers and "meta" papers that discuss methodologies for model development. Since we look at the replicability of model results, a good indicator for a relevant paper is that model results are shown in graphs and/or tables.
 
 If the answer is NO, change the status to “INVALID” on the following page.
 
@@ -37,10 +37,10 @@ Otherwise, enter the URL to the source code in the `Code archive url` field, e.g
 If you cannot locate a URL for the model code, leave the entry for `Code archive URL` blank.
 
 #### Platform
-The modeling platform is the programming language and framework used to implement the model. Common modeling platforms include NetLogo and RePast, a more comprehensive list is maintained at https://www.openabm.org/page/modeling-platforms
+The modeling platform is the programming language and framework used to implement the model. Common modeling platforms include NetLogo and RePast, a more comprehensive list is maintained at https://www.openabm.org/page/modeling-platforms. 
 
 If there is no platform listed, a paper may list the *programming language* used to implement the model, this
-could be something like `Java, Python, Visual Basic, C, C++, C#`, etc.
+could be something like `Java, Python, Visual Basic, C, C++, C#`, etc. Note that you see sometimes that the model is written in for example Java using Mason libraries. In that case we list the platform Mason and not also the java language.
 
 If you don't find any platform or programming language information, leave this field blank.
 
@@ -52,6 +52,7 @@ The sponsor is the funding agency or organization that provided funds to conduct
 There is no need to list specific grant numbers. If a specific branch of the funding agency is listed, enter the broader funding agency, so if you see something like `National Institutes of Health Small Business Innovative Research (SBIR)` just enter `National Institutes of Health`.
 
 NOTE: This is an autocomplete field, please look for and use existing values instead of creating new ones. You can also enter multiple values.
+NOTE2: Since we look for external funding, we do not include departmental funding or grants from the university itself.
 
 #### Model Documentation Protocol
 How is the actual model itself documented? There are several options here.
