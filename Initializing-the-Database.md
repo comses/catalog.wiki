@@ -1,0 +1,1 @@
+Place an SQL database dump in the root folder of the project and call it `catalog.sql` (the name of the file is determined `tasks.py` `restore_from_dump` function). Now delete your old docker volumes and containers (`docker-compose down -v`) and bring all the containers up again (`docker-compose up -d`). The data should now be loaded into the database.
