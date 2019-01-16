@@ -1,6 +1,6 @@
 ## Protocol for tagging papers
 
-Log in to https://catalog.comses.net/publication/workflow/
+Log in to https://catalog.comses.net/curator/publication/workflow/
 
 You will see something like:
 
