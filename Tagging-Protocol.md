@@ -4,7 +4,7 @@ Log in to https://catalog.comses.net/curator/publication/workflow/
 
 You will see something like:
 
-![Dashboard](/comses/catalog/wiki/images/dashboard.png)
+![Dashboard](/comses/catalog/wiki/images/dashboard.jpg)
 
 Click on the `Unreviewed` link on the top navbar. and you'll see all the publications that still need to be processed. You can select a subset of the database by adding keywords:
 
