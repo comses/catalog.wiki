@@ -4,7 +4,7 @@ Log in to https://catalog.comses.net/curator/publication/workflow/
 
 You will see something like:
 
-![Dashboard](/comses/catalog/wiki/images/dashboard.jpg)
+![Dashboard](/comses/catalog/wiki/images/dashboard.png)
 
 Click on the `Unreviewed` link on the top navbar. and you'll see all the publications that still need to be processed. You can select a subset of the database by adding keywords:
 
@@ -51,6 +51,7 @@ If you don't find any platform or programming language information, leave this f
 NOTE: This is an autocomplete field, please look for and use existing values instead of creating new ones. You can also enter multiple values.
 
 #### Sponsor
+
 The sponsor is the funding agency or organization that provided funds to conduct the research. This information is typically listed in the acknowledgements. If there are multiple sponsors, create multiple tags. 
 
 There is no need to list specific grant numbers. If a specific branch of the funding agency is listed, enter the broader funding agency, so if you see something like `National Institutes of Health Small Business Innovative Research (SBIR)` just enter `National Institutes of Health`.
