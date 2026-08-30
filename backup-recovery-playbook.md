@@ -48,7 +48,7 @@ docker compose exec -T \
     pg_dump \
         -Fc \
         -U catalog \
-        catalog \
+        comses_catalog \
     > catalog-$(date +%F).dump
 ```
 
