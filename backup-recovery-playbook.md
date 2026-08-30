@@ -40,7 +40,7 @@ If maintenance mode is unavailable, stop the application containers while leavin
 The PostgreSQL password is stored as a Docker secret.
 
 ```bash
-POSTGRES_PASSWORD="$(< /run/secrets/postgres_password)"
+POSTGRES_PASSWORD="$(< /opt/catalog/deploy/conf/postgres_password)"
 
 docker compose exec -T \
     -e PGPASSWORD="$POSTGRES_PASSWORD" \
