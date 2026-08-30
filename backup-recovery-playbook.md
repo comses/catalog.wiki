@@ -1,173 +1,168 @@
-# CoMSES Model Library Backup & Restore Playbook
+# CoMSES Model Library Production Migration Playbook
 
-This playbook describes how to migrate a production CoMSES Model Library instance from one server to another with minimal downtime.
+This document describes the procedure for migrating a production CoMSES Model Library deployment from one server to another.
 
 ## Prerequisites
 
-* New server provisioned
-* Docker and Docker Compose installed
-* Repository checked out
-* Production `.env` available
-* SSH access to both servers
+* New host provisioned
+* Docker Engine and Docker Compose installed
+* Repository checked out on the new host
+* Production `.env` copied to the new host
+* Docker secrets copied to the new host
+* DNS TTL lowered (optional but recommended)
 
-## Data to Preserve
+## Persistent Data
 
-The deployment consists of:
+The following must be preserved:
 
-* PostgreSQL database
-* Uploaded media and user content
-* Application configuration (`.env`)
-* TLS certificates (if terminating on the host)
-* Scheduled jobs (if managed outside Docker)
+* PostgreSQL database (`db` service)
+* User-uploaded media
+* Docker secrets
+* `.env`
+* Reverse proxy / TLS configuration (if managed outside Docker)
 
-The application image itself should **not** be backed up. It should be rebuilt from Git.
+The application images should be rebuilt or pulled from the registry rather than backed up.
 
 ---
 
 # Backup
 
-## 1. Enable Maintenance Mode
+## 1. Put the Site into Maintenance Mode
 
-Stop writes before taking the final backup.
+Prevent new writes before taking the final backup.
 
-If maintenance mode is not available, stop the application containers while leaving PostgreSQL running.
+If maintenance mode is unavailable, stop the application containers while leaving the database running.
 
 ---
 
 ## 2. Backup PostgreSQL
 
-Create a compressed database dump.
+The PostgreSQL password is stored as a Docker secret.
 
 ```bash
-docker compose exec -T postgres \
-    pg_dump -Fc \
-    -U "$POSTGRES_USER" \
-    "$POSTGRES_DB" \
+POSTGRES_PASSWORD="$(< /run/secrets/postgres_password)"
+
+docker compose exec -T \
+    -e PGPASSWORD="$POSTGRES_PASSWORD" \
+    db \
+    pg_dump \
+        -Fc \
+        -U catalog \
+        catalog \
     > catalog-$(date +%F).dump
 ```
 
-Using the PostgreSQL custom format (`-Fc`) is recommended because it supports parallel restore and selective object restoration.
+Verify the dump:
+
+```bash
+pg_restore --list catalog-YYYY-MM-DD.dump
+```
 
 ---
 
-## 3. Backup Uploaded Files
+## 3. Backup Uploaded Media
 
-Archive the persistent upload volume.
+Determine the Docker volume used for uploaded media:
 
-Example:
+```bash
+docker volume ls
+```
+
+Archive the volume:
 
 ```bash
 docker run --rm \
-    -v catalog_uploads:/data:ro \
+    -v catalog_media:/data:ro \
     -v "$PWD:/backup" \
     alpine \
-    tar czf /backup/catalog-uploads-$(date +%F).tar.gz \
+    tar czf /backup/catalog-media-$(date +%F).tar.gz \
     -C /data .
 ```
 
-Adjust the Docker volume name to match the deployment.
+Replace `catalog_media` with the actual media volume name if different.
 
 ---
 
-## 4. Save Configuration
+## 4. Backup Configuration
 
 Copy:
 
 * `.env`
-* compose overrides
-* nginx configuration
-* TLS certificates (if applicable)
-
----
-
-## 5. Verify Backup
-
-Verify both backups before migration.
-
-```bash
-pg_restore --list catalog-YYYY-MM-DD.dump
-
-tar tzf catalog-uploads-YYYY-MM-DD.tar.gz >/dev/null
-```
+* `/run/secrets/*`
+* compose override files
+* reverse proxy configuration
+* TLS certificates (if stored on the host)
 
 ---
 
 # Restore
 
-## 1. Clone Repository
+## 1. Deploy the Repository
 
 ```bash
 git clone https://github.com/comses/catalog.git
 cd catalog
 ```
 
----
-
-## 2. Copy Configuration
-
 Restore:
 
 * `.env`
+* Docker secrets
 * compose overrides
-* nginx configuration
-
-Update any hostnames or IP addresses as needed.
 
 ---
 
-## 3. Build Images
+## 2. Build Images
 
 ```bash
 docker compose build
 ```
 
-or pull published images if using a registry.
+or pull published images.
 
 ---
 
-## 4. Start Infrastructure
-
-Start PostgreSQL first.
+## 3. Start PostgreSQL
 
 ```bash
-docker compose up -d postgres
+docker compose up -d db
 ```
 
 Wait until PostgreSQL reports healthy.
 
 ---
 
-## 5. Restore Database
+## 4. Restore the Database
 
 ```bash
+POSTGRES_PASSWORD="$(< /run/secrets/postgres_password)"
+
 cat catalog-YYYY-MM-DD.dump | \
-docker compose exec -T postgres \
+docker compose exec -T \
+    -e PGPASSWORD="$POSTGRES_PASSWORD" \
+    db \
     pg_restore \
         --clean \
         --if-exists \
-        -U "$POSTGRES_USER" \
-        -d "$POSTGRES_DB"
+        -U catalog \
+        -d catalog
 ```
 
 ---
 
-## 6. Restore Uploaded Files
-
-Extract the upload archive into the uploads volume.
-
-Example:
+## 5. Restore Uploaded Media
 
 ```bash
 docker run --rm \
-    -v catalog_uploads:/data \
+    -v catalog_media:/data \
     -v "$PWD:/backup" \
     alpine \
-    sh -c "cd /data && tar xzf /backup/catalog-uploads-YYYY-MM-DD.tar.gz"
+    sh -c "cd /data && tar xzf /backup/catalog-media-YYYY-MM-DD.tar.gz"
 ```
 
 ---
 
-## 7. Start Application
+## 6. Start the Full Stack
 
 ```bash
 docker compose up -d
@@ -175,7 +170,7 @@ docker compose up -d
 
 ---
 
-## 8. Run Database Migrations
+## 7. Run Database Migrations
 
 ```bash
 docker compose exec web python manage.py migrate
@@ -183,7 +178,7 @@ docker compose exec web python manage.py migrate
 
 ---
 
-## 9. Collect Static Files
+## 8. Collect Static Files
 
 If required by the deployment:
 
@@ -198,21 +193,25 @@ docker compose exec web python manage.py collectstatic --noinput
 Verify:
 
 * Homepage loads
-* Login works
-* Search works
-* Uploaded files are accessible
-* Model downloads function
-* Background workers are running
-* Scheduled jobs execute correctly
+* User login works
+* Search functions correctly
+* Model detail pages load
+* File downloads succeed
+* New uploads succeed
+* Background workers are processing tasks
+* Email delivery functions correctly
 
 ---
 
 # Cutover
 
-1. Stop the old server.
-2. Update DNS or load balancer.
-3. Verify the new deployment.
-4. Monitor logs for errors.
+1. Stop the application on the old server.
+2. Take one final PostgreSQL dump.
+3. Restore it to the new server.
+4. Restore any media uploaded since the initial backup.
+5. Start the application.
+6. Update DNS or move the virtual IP.
+7. Monitor logs and application health.
 
 ---
 
@@ -220,20 +219,22 @@ Verify:
 
 If validation fails:
 
-1. Re-enable the old server.
-2. Restore DNS.
-3. Preserve the failed deployment for debugging.
-4. Repeat the migration after correcting the issue.
+1. Restore DNS to the old server.
+2. Restart the old deployment.
+3. Preserve the failed deployment for investigation.
+4. Retry the migration after resolving the issue.
 
 ---
 
-# Backup Retention
+# Post-Migration Checklist
 
-Maintain at least:
-
-* Daily database backups
-* Uploaded media backups
-* Off-site backup copies
-* Periodic test restores
-
-A backup should not be considered valid until it has been successfully restored and verified.
+* [ ] Application responds normally
+* [ ] Admin interface works
+* [ ] User authentication works
+* [ ] File uploads/downloads work
+* [ ] Search index is healthy
+* [ ] Scheduled jobs execute
+* [ ] Background workers are healthy
+* [ ] Monitoring and alerts are functioning
+* [ ] Backups are running on the new host
+* [ ] Old host retained until migration is fully validated
