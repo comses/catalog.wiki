@@ -16,10 +16,7 @@ This document describes the procedure for migrating a production CoMSES Model Li
 The following must be preserved:
 
 * PostgreSQL database (`db` service)
-* User-uploaded media
 * Docker secrets
-* `.env`
-* Reverse proxy / TLS configuration (if managed outside Docker)
 
 The application images should be rebuilt or pulled from the registry rather than backed up.
 
@@ -60,30 +57,7 @@ pg_restore --list catalog-YYYY-MM-DD.dump
 
 ---
 
-## 3. Backup Uploaded Media
-
-Determine the Docker volume used for uploaded media:
-
-```bash
-docker volume ls
-```
-
-Archive the volume:
-
-```bash
-docker run --rm \
-    -v catalog_media:/data:ro \
-    -v "$PWD:/backup" \
-    alpine \
-    tar czf /backup/catalog-media-$(date +%F).tar.gz \
-    -C /data .
-```
-
-Replace `catalog_media` with the actual media volume name if different.
-
----
-
-## 4. Backup Configuration
+## Backup Configuration
 
 Copy:
 
@@ -97,7 +71,7 @@ Copy:
 
 # Restore
 
-## 1. Deploy the Repository
+## Deploy the Repository
 
 ```bash
 git clone https://github.com/comses/catalog.git
@@ -115,7 +89,7 @@ Restore:
 ## 2. Build Images
 
 ```bash
-docker compose build
+docker compose build --pull --no-cache
 ```
 
 or pull published images.
@@ -150,19 +124,8 @@ docker compose exec -T \
 
 ---
 
-## 5. Restore Uploaded Media
 
-```bash
-docker run --rm \
-    -v catalog_media:/data \
-    -v "$PWD:/backup" \
-    alpine \
-    sh -c "cd /data && tar xzf /backup/catalog-media-YYYY-MM-DD.tar.gz"
-```
-
----
-
-## 6. Start the Full Stack
+## Start the Full Stack
 
 ```bash
 docker compose up -d
@@ -170,7 +133,7 @@ docker compose up -d
 
 ---
 
-## 7. Run Database Migrations
+## Run Database Migrations
 
 ```bash
 docker compose exec web python manage.py migrate
